@@ -1,0 +1,2 @@
+#define POINTS @POINTS@
+#cmakedefine01 LESSON_VERBOSE

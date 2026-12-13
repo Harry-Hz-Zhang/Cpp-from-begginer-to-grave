@@ -1,0 +1,14 @@
+syntax = "proto3";
+package lesson;
+
+// 等号右边的数字是字段编号。调用者会单独设置字段的值。
+message Request {
+  uint32 id = 1;
+  repeated float coordinates = 2;
+}
+message Reply {
+  uint32 dimensions = 1;
+}
+service Vectors {
+  rpc Count(Request) returns (Reply);
+}

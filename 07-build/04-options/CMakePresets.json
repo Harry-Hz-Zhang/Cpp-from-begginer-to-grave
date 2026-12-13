@@ -1,0 +1,25 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "plain",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "LESSON_VERBOSE": "OFF"
+      }
+    },
+    {
+      "name": "detail",
+      "inherits": "plain",
+      "cacheVariables": { "LESSON_VERBOSE": "ON" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "detail", "configurePreset": "detail", "targets": ["s07_options"] }
+  ],
+  "testPresets": [
+    { "name": "detail", "configurePreset": "detail", "output": { "outputOnFailure": true } }
+  ]
+}
